@@ -1,0 +1,87 @@
+<%= form_with(model: employee, class: "space-y-6") do |form| %>
+  <% if employee.errors.any? %>
+    <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-lg shadow-sm" role="alert">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1-9a1 1 0 000 2h2a1 1 0 100-2h-2zm0 4a1 1 0 100 2h2a1 1 0 100-2h-2z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-red-800">
+            <%= pluralize(employee.errors.count, "error") %> prohibited this employee from being saved:
+          </h3>
+          <div class="mt-2 text-sm text-red-700">
+            <ul role="list" class="list-disc space-y-1 pl-5">
+              <% employee.errors.each do |error| %>
+                <li><%= error.full_message %></li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Company -->
+    <div>
+      <%= form.label :company, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_field :company, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" %>
+    </div>
+
+    <!-- Name -->
+    <div>
+      <%= form.label :name, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_field :name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" %>
+    </div>
+
+    <!-- Schedule (full width) -->
+    <div class="md:col-span-2">
+      <%= form.label :schedule, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_field :schedule, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" %>
+    </div>
+
+    <!-- Status -->
+    <div>
+      <%= form.label :status_of_employment, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_field :status_of_employment, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" %>
+    </div>
+
+    <!-- Basic Rate -->
+    <div>
+      <%= form.label :basic_rate, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_field :basic_rate, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2", placeholder: "e.g., 50000.00" %>
+    </div>
+
+    <!-- Allowance per Day -->
+    <div>
+      <%= form.label :allowance_per_day, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_field :allowance_per_day, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2", placeholder: "e.g., 500.00" %>
+    </div>
+
+    <!-- Landbank ATM Checkbox -->
+    <div class="flex items-center pt-4 md:col-span-2">
+      <%= form.check_box :landbank_atm, class: "h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500" %>
+      <%= form.label :landbank_atm, "Employee has a Landbank ATM", class: "ml-2 block text-sm text-gray-900 cursor-pointer" %>
+    </div>
+
+    <!-- Work Days -->
+    <div class="md:col-span-2">
+      <%= form.label :work_days, "Work Days", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <div class="grid grid-cols-3 gap-2">
+        <% ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].each do |day| %>
+          <label class="inline-flex items-center">
+            <%= form.check_box :work_days, { multiple: true }, day, nil %>
+            <span class="ml-2 text-gray-700"><%= day %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="pt-4 border-t border-gray-200 flex justify-end">
+    <%= form.submit nil, class: "cursor-pointer inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition" %>
+  </div>
+<% end %>

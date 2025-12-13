@@ -1,0 +1,19 @@
+POST /api/v1/timesheets/import_google
+Content-Type: application/json
+
+{
+  "sheet_url": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit"
+}
+
+
+RESPONSE
+
+{
+  "status": "success",
+  "imported_rows": 25
+}
+
+{
+  "status": "error",
+  "message": "Invalid date format in row 3"
+}

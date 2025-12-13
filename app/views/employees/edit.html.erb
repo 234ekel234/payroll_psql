@@ -1,0 +1,19 @@
+<div class="max-w-4xl mx-auto py-8">
+  <div class="flex justify-between items-center mb-6 border-b pb-3">
+    <h1 class="text-3xl font-extrabold text-gray-900">
+      Editing Employee: <%= @employee.name %>
+    </h1>
+  </div>
+  
+  <div class="bg-white p-6 rounded-xl shadow-lg">
+    <%= render "form", employee: @employee %>
+  </div>
+
+  <div class="mt-6 flex space-x-3">
+    <%= link_to "Show this employee", @employee, 
+        class: "text-sm font-medium text-indigo-600 hover:text-indigo-900" %>
+    <span class="text-gray-400">|</span>
+    <%= link_to "Back to employees", employees_path, 
+        class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
+  </div>
+</div>

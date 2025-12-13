@@ -1,0 +1,72 @@
+<%= form_with(model: timesheet, class: "contents") do |form| %>
+  <% if timesheet.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(timesheet.errors.count, "error") %> prohibited this timesheet from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% timesheet.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label : employee_id %>
+    <%= form.text_field : employee_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: employee_id].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: employee_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label : date %>
+    <%= form.date_field : date, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: date].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: date].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label : clock_in %>
+    <%= form.datetime_field : clock_in, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: clock_in].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: clock_in].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label : clock_out %>
+    <%= form.datetime_field : clock_out, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: clock_out].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: clock_out].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label : total_break_time %>
+    <%= form.number_field : total_break_time, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: total_break_time].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: total_break_time].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label : total_work_time %>
+    <%= form.number_field : total_work_time, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: total_work_time].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: total_work_time].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label : total_time %>
+    <%= form.number_field : total_time, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: total_time].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: total_time].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label : total_overtime %>
+    <%= form.number_field : total_overtime, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: total_overtime].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: total_overtime].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label : abnormal_situation %>
+    <%= form.text_field : abnormal_situation, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: abnormal_situation].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: abnormal_situation].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label : name %>
+    <%= form.text_field : name, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: name].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: name].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label : person_id %>
+    <%= form.text_field : person_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": timesheet.errors[: person_id].none?, "border-red-400 focus:outline-red-600": timesheet.errors[: person_id].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>

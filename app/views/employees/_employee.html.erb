@@ -1,0 +1,51 @@
+<div class="md:grid grid-cols-12 gap-4 px-6 py-4 items-center">
+  <!-- Name / Person ID -->
+  <div class="col-span-3 font-medium text-gray-900">
+    <%= employee.name %>(<%= employee.person_id %>)
+  </div>
+
+  <!-- Company -->
+  <div class="col-span-2 text-gray-500">
+    <%= employee.company %>
+  </div>
+
+  <!-- Schedule -->
+  <div class="col-span-2 text-gray-500">
+    <%= employee.schedule %>
+  </div>
+
+  <!-- Rate -->
+  <div class="col-span-1 text-gray-500 text-right">
+    ₱<%= employee.basic_rate %>
+  </div>
+
+  <!-- Allowance -->
+  <div class="col-span-1 text-gray-500 text-right">
+    ₱<%= employee.allowance_per_day %>
+  </div>
+
+  <!-- ATM -->
+  <div class="col-span-1 text-gray-500">
+    <%= employee.landbank_atm ? "Yes" : "No" %>
+  </div>
+
+  <!-- Work Days -->
+  <div class="col-span-1 text-gray-500">
+    <%= employee.work_days.join(", ") %>
+  </div>
+
+  <!-- Rest Days -->
+  <div class="col-span-1 text-gray-500">
+    <%= employee.rest_days.join(", ") %>
+  </div>
+
+  <!-- Actions -->
+  <div class="col-span-2 flex justify-end space-x-2">
+    <%= link_to "Show", employee_path(employee), class: "text-indigo-600 hover:text-indigo-900" %>
+    <%= link_to "Edit", edit_employee_path(employee), class: "text-yellow-600 hover:text-yellow-900" %>
+    <%= link_to "Delete", employee_path(employee),
+      method: :delete,
+      data: { confirm: "Are you sure?" },
+      class: "text-red-600 hover:text-red-900" %>
+  </div>
+</div>
