@@ -1,100 +1,44 @@
 <% content_for :title, "Employees" %>
 
-<!-- Page Header and Action Button -->
-<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 border-b pb-4">
-  
-  <!-- Title and Count Badge -->
-  <div class="flex items-center mb-4 sm:mb-0">
-    <h1 class="text-3xl font-extrabold text-gray-900 leading-none">
-      Employees Directory
-    </h1>
-    <span class="ml-4 px-3 py-1 text-sm font-medium text-gray-800 bg-gray-100 rounded-full">
-      <%= @employees.size %> total
-    </span>
-  </div>
-
-  <%= link_to "New Employee", new_employee_path, 
-      class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-md 
-             text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition" %>
+<div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+  <h1 class="h3 mb-0">Employees Directory</h1>
+  <%= link_to "New Employee", new_employee_path, class: "btn btn-primary" %>
 </div>
 
-<!-- Employees List Container -->
-<div class="bg-white shadow-lg rounded-xl overflow-hidden">
-
-  <!-- Header Row (desktop/tablet) -->
-  <div class="hidden md:grid grid-cols-12 gap-4 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500 bg-gray-50 border-b border-gray-200">
-    <div class="col-span-3">Name / ID</div>
-    <div class="col-span-2">Company</div>
-    <div class="col-span-2">Schedule</div>
-    <div class="col-span-1 text-right">Rate</div>
-    <div class="col-span-1 text-right">Allowance</div>
-    <div class="col-span-1">ATM</div>
-    <div class="col-span-1">Work Days</div>
-    <div class="col-span-1">Rest Days</div>
-    <div class="col-span-2 text-right">Actions</div>
-  </div>
-
-  <!-- Employee Rows -->
-  <div class="divide-y divide-gray-100">
-    <% if @employees.any? %>
-      <% @employees.each do |employee| %>
-        <div class="md:grid grid-cols-12 gap-4 px-6 py-4 items-center">
-          
-          <%# Name / Person ID %>
-          <div class="col-span-3 font-medium text-gray-900">
-            <%= employee.name %> (<%= employee.person_id %>)
-          </div>
-
-          <%# Company %>
-          <div class="col-span-2 text-gray-500">
-            <%= employee.company %>
-          </div>
-
-          <%# Schedule %>
-          <div class="col-span-2 text-gray-500">
-            <%= employee.schedule %>
-          </div>
-
-          <%# Rate %>
-          <div class="col-span-1 text-gray-500 text-right">
-            ₱<%= employee.basic_rate %>
-          </div>
-
-          <%# Allowance %>
-          <div class="col-span-1 text-gray-500 text-right">
-            ₱<%= employee.allowance_per_day %>
-          </div>
-
-          <%# ATM %>
-          <div class="col-span-1 text-gray-500">
-            <%= employee.landbank_atm ? "Yes" : "No" %>
-          </div>
-
-          <%# Work Days %>
-          <div class="col-span-1 text-gray-500">
-            <%= employee.work_days.join(", ") %>
-          </div>
-
-          <%# Rest Days %>
-          <div class="col-span-1 text-gray-500">
-            <%= employee.rest_days.join(", ") %>
-          </div>
-
-          <%# Actions %>
-          <div class="col-span-2 flex justify-end space-x-2">
-            <%= link_to "Show", employee_path(employee), class: "text-indigo-600 hover:text-indigo-900" %>
-            <%= link_to "Edit", edit_employee_path(employee), class: "text-yellow-600 hover:text-yellow-900" %>
-            <%= link_to "Delete", employee_path(employee),
-              method: :delete,
-              data: { confirm: "Are you sure?" },
-              class: "text-red-600 hover:text-red-900" %>
-          </div>
-        </div>
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th scope="col">Company</th>
+        <th scope="col">Name of Employees</th>
+        <th scope="col">Schedule</th>
+        <th scope="col">Status of Employment</th>
+        <th scope="col">Landbank ATM</th>
+        <th scope="col" class="text-end">Rate</th>
+        <th scope="col" class="text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @employees.any? %>
+        <% @employees.each do |employee| %>
+          <tr>
+            <td><%= employee.company.presence || "-" %></td>
+            <td><%= employee.name %></td>
+            <td><%= employee.schedule.presence || "-" %></td>
+            <td><%= employee.status_of_employment.presence || "-" %></td>
+            <td><%= employee.landbank_atm ? "Yes" : "No" %></td>
+            <td class="text-end">₱<%= number_with_precision(employee.basic_rate || 0, precision: 2) %></td>
+            <td class="text-center">
+              <%= link_to "Edit", edit_employee_path(employee), class: "btn btn-sm btn-warning me-1" %>
+              <%= link_to "Delete", employee_path(employee), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="7" class="text-center text-muted">No employees found. Add a new one!</td>
+        </tr>
       <% end %>
-    <% else %>
-      <div class="px-6 py-4 text-center text-sm text-gray-500">
-        No employees found. Start by adding a new one!
-      </div>
-    <% end %>
-  </div>
+    </tbody>
+  </table>
 </div>

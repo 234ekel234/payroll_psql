@@ -1,71 +1,93 @@
-<div class="max-w-xl mx-auto py-8">
-  <div class="flex justify-between items-center mb-6 border-b pb-3">
-    <h1 class="text-3xl font-extrabold text-gray-900">
-      Employee Details
-    </h1>
-  </div>
+<% content_for :title, "Employee Details" %>
 
-  <!-- Detail Card -->
-  <div id="<%= dom_id(@employee) %>" 
-       class="bg-white rounded-xl shadow-2xl p-8 space-y-6">
-    
-    <!-- Header -->
-    <div class="border-b pb-4">
-      <h2 class="text-3xl font-extrabold text-gray-900"><%= @employee.name %></h2>
-      <p class="text-xl font-semibold text-indigo-700 mt-1"><%= @employee.company %></p>
-    </div>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
 
-    <!-- Data Points Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      
-      <!-- Basic Rate -->
-      <div class="py-2">
-        <p class="text-sm font-medium text-gray-500">Basic Rate</p>
-        <p class="mt-1 text-2xl font-bold text-gray-900">
-          <%= number_to_currency(@employee.basic_rate, unit: "₱", separator: ".", delimiter: ",", precision: 2) %>
-        </p>
-      </div>
-
-      <!-- Allowance per Day (INCLUDED) -->
-      <div class="py-2">
-        <p class="text-sm font-medium text-gray-500">Allowance per Day</p>
-        <p class="mt-1 text-xl font-bold text-green-700">
-          <%= number_to_currency(@employee.allowance_per_day, unit: "₱", separator: ".", delimiter: ",", precision: 2) %>
-        </p>
-      </div>
-
-      <!-- Employment Status -->
-      <div class="py-2">
-        <p class="text-sm font-medium text-gray-500">Status of Employment</p>
-        <span class="mt-1 inline-flex items-center px-3 py-1 text-sm font-semibold rounded-full 
-                     <%= @employee.status_of_employment == 'Active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
-          <%= @employee.status_of_employment %>
+      <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <div>
+          <h1 class="h3 mb-0"><%= @employee.name %></h1>
+          <small class="text-muted"><%= @employee.company %></small>
+        </div>
+        <span class="badge <%= @employee.status_of_employment == "Active" ? "bg-success" : "bg-secondary" %>">
+          <%= @employee.status_of_employment.presence || "N/A" %>
         </span>
       </div>
 
-      <!-- Schedule -->
-      <div class="py-2 sm:col-span-2">
-        <p class="text-sm font-medium text-gray-500">Schedule</p>
-        <p class="mt-1 text-base text-gray-700"><%= @employee.schedule %></p>
+      <!-- Employee Details Card -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <dl class="row mb-0">
+
+            <dt class="col-sm-4">Person ID</dt>
+            <dd class="col-sm-8"><%= @employee.person_id %></dd>
+
+            <dt class="col-sm-4">Company</dt>
+            <dd class="col-sm-8"><%= @employee.company %></dd>
+
+            <dt class="col-sm-4">Schedule</dt>
+            <dd class="col-sm-8"><%= @employee.schedule %></dd>
+
+            <dt class="col-sm-4">Status of Employment</dt>
+            <dd class="col-sm-8"><%= @employee.status_of_employment %></dd>
+
+            <dt class="col-sm-4">Basic Rate</dt>
+            <dd class="col-sm-8">
+              ₱<%= number_with_precision(@employee.basic_rate || 0, precision: 2) %>
+            </dd>
+
+            <dt class="col-sm-4">Allowance per Day</dt>
+            <dd class="col-sm-8">
+              ₱<%= number_with_precision(@employee.allowance_per_day || 0, precision: 2) %>
+            </dd>
+
+            <dt class="col-sm-4">Landbank ATM</dt>
+            <dd class="col-sm-8">
+              <span class="badge <%= @employee.landbank_atm ? "bg-success" : "bg-danger" %>">
+                <%= @employee.landbank_atm ? "Yes" : "No" %>
+              </span>
+            </dd>
+
+            <dt class="col-sm-4">Work Days</dt>
+            <dd class="col-sm-8">
+              <%= @employee.work_days.join(", ") %>
+            </dd>
+
+            <dt class="col-sm-4">Rest Days</dt>
+            <dd class="col-sm-8">
+              <%= @employee.rest_days.join(", ") %>
+            </dd>
+
+            <dt class="col-sm-4">Created At</dt>
+            <dd class="col-sm-8">
+              <%= l(@employee.created_at, format: :long) %>
+            </dd>
+
+            <dt class="col-sm-4">Last Updated</dt>
+            <dd class="col-sm-8">
+              <%= l(@employee.updated_at, format: :long) %>
+            </dd>
+
+          </dl>
+
+        </div>
       </div>
 
-      <!-- Landbank ATM -->
-      <div class="py-2">
-        <p class="text-sm font-medium text-gray-500">Landbank ATM</p>
-        <p class="mt-1 text-base font-semibold 
-                  <%= @employee.landbank_atm ? 'text-green-600' : 'text-red-600' %>">
-          <%= @employee.landbank_atm ? "Yes" : "No" %>
-        </p>
+      <!-- Actions -->
+      <div class="mt-4 d-flex justify-content-end gap-2">
+        <%= link_to "Edit", edit_employee_path(@employee), class: "btn btn-warning" %>
+
+        <%= link_to "Delete",
+            employee_path(@employee),
+            method: :delete,
+            data: { confirm: "Are you sure you want to delete this employee?" },
+            class: "btn btn-danger" %>
+
+        <%= link_to "Back", employees_path, class: "btn btn-secondary" %>
       </div>
+
     </div>
-  </div>
-
-  <!-- Action Links -->
-  <div class="mt-8 pt-4 border-t border-gray-200 flex justify-end space-x-3">
-    <%= link_to "Edit this employee", edit_employee_path(@employee), 
-        class: "text-sm font-medium text-indigo-600 hover:text-indigo-900" %>
-    <span class="text-gray-400">|</span>
-    <%= link_to "Back to employees", employees_path, 
-        class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
   </div>
 </div>
