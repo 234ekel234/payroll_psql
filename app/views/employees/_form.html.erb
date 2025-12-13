@@ -78,6 +78,13 @@
         <% end %>
       </div>
     </div>
+    <div class="mb-3">
+      <%= form.label :person_id, "Person ID" %>
+      <%= form.text_field :person_id, class: "form-control" %>
+      <small class="form-text text-muted">
+        Enter the person ID exactly as it appears in the timesheet raw data.
+      </small>
+    </div>
   </div>
 
   <!-- Submit -->

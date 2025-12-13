@@ -1,13 +1,18 @@
 class EmployeesController < ApplicationController
-  before_action :set_employee, only: %i[ show edit update destroy ]
+  before_action :set_employee, only: %i[ show edit update destroy my_timesheets ]
 
-  # GET /employees or /employees.json
+  # GET /employees
   def index
     @employees = Employee.all
   end
 
-  # GET /employees/1 or /employees/1.json
+  # GET /employees/1
   def show
+  end
+
+  # GET /employees/1/my_timesheets
+  def my_timesheets
+    @timesheets = @employee.timesheets.order(date: :desc)
   end
 
   # GET /employees/new
@@ -19,7 +24,7 @@ class EmployeesController < ApplicationController
   def edit
   end
 
-  # POST /employees or /employees.json
+  # POST /employees
   def create
     @employee = Employee.new(employee_params)
 
@@ -34,7 +39,7 @@ class EmployeesController < ApplicationController
     end
   end
 
-  # PATCH/PUT /employees/1 or /employees/1.json
+  # PATCH/PUT /employees/1
   def update
     respond_to do |format|
       if @employee.update(employee_params)
@@ -47,7 +52,7 @@ class EmployeesController < ApplicationController
     end
   end
 
-  # DELETE /employees/1 or /employees/1.json
+  # DELETE /employees/1
   def destroy
     @employee.destroy!
 
@@ -58,13 +63,17 @@ class EmployeesController < ApplicationController
   end
 
   private
+
     # Use callbacks to share common setup or constraints between actions.
     def set_employee
-      @employee = Employee.find(params.expect(:id))
+      @employee = Employee.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.
     def employee_params
-      params.expect(employee: [ :company, :name, :schedule, :status_of_employment, :landbank_atm, :basic_rate, :allowance_per_day ])
+      params.require(:employee).permit(
+        :company, :name, :schedule, :status_of_employment, 
+        :landbank_atm, :basic_rate, :allowance_per_day, :person_id
+      )
     end
 end

@@ -1,8 +1,10 @@
 <h1>All Timesheets</h1>
 
-<%= form_with url: import_google_timesheets_path, method: :post, local: true do |f| %>
+<%= form_with url: (@employee ? import_google_employee_timesheets_path(@employee) : import_google_timesheets_path), 
+              method: :post, local: true, class: "mb-4" do |f| %>
   <%= f.submit "Update from Google Sheet", class: "btn btn-primary" %>
 <% end %>
+
 
 <table>
   <thead>
